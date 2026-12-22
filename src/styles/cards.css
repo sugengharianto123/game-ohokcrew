@@ -1,0 +1,402 @@
+/* Papan kartu: 4 kartu sebaris, makin sedikit kartu makin besar. */
+.card-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.card-board[data-count='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 520px;
+}
+
+.card-board[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 400px;
+}
+
+.card-board[data-count='1'] {
+  grid-template-columns: minmax(0, 230px);
+  justify-content: center;
+  max-width: 400px;
+}
+
+.card-board--result {
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+
+/* Kartu remi bergaya klasik, digambar penuh dengan CSS. */
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(26, 44, 38, 0.16);
+  border-radius: clamp(10px, 2vw, 16px);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.85), transparent 55%),
+    linear-gradient(145deg, #fffaf0 0%, #f4e8d1 100%);
+  color: #14231e;
+  font-family: var(--font-display);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.pcard--face.is-red {
+  color: #be3a31;
+}
+
+.pcard--face.is-black {
+  color: #14231e;
+}
+
+.pcard__corner {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.pcard__corner--br {
+  top: auto;
+  left: auto;
+  right: 10px;
+  bottom: 9px;
+  transform: rotate(180deg);
+}
+
+.pcard__rank {
+  font-size: 1.24rem;
+  letter-spacing: -0.02em;
+}
+
+.pcard__pip {
+  margin-top: 1px;
+  font-size: 1rem;
+}
+
+.pcard__center {
+  font-size: 2.95rem;
+  line-height: 1;
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.card-board[data-count='4'] .pcard__center {
+  font-size: 2.2rem;
+}
+
+.card-board[data-count='4'] .pcard__rank {
+  font-size: 1.1rem;
+}
+
+.card-board[data-count='4'] .pcard__pip {
+  font-size: 0.84rem;
+}
+
+.card-board[data-count='4'] .pcard__corner {
+  top: 6px;
+  left: 7px;
+}
+
+.card-board[data-count='4'] .pcard__corner--br {
+  top: auto;
+  left: auto;
+  right: 7px;
+  bottom: 6px;
+}
+
+.card-board[data-count='3'] .pcard__center {
+  font-size: 2.75rem;
+}
+
+.card-board[data-count='3'] .pcard__rank {
+  font-size: 1.3rem;
+}
+
+.card-board[data-count='3'] .pcard__pip {
+  font-size: 1rem;
+}
+
+.card-board[data-count='2'] .pcard__center {
+  font-size: 3.6rem;
+}
+
+.card-board[data-count='2'] .pcard__rank {
+  font-size: 1.62rem;
+}
+
+.card-board[data-count='2'] .pcard__pip {
+  font-size: 1.2rem;
+}
+
+.card-board[data-count='2'] .pcard__corner {
+  top: 11px;
+  left: 12px;
+}
+
+.card-board[data-count='2'] .pcard__corner--br {
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 11px;
+}
+
+.card-board[data-count='1'] .pcard__center {
+  font-size: 4.4rem;
+}
+
+.card-board[data-count='1'] .pcard__rank {
+  font-size: 2rem;
+}
+
+.card-board[data-count='1'] .pcard__pip {
+  font-size: 1.5rem;
+}
+
+.card-board[data-count='1'] .pcard__corner {
+  top: 14px;
+  left: 15px;
+}
+
+.card-board[data-count='1'] .pcard__corner--br {
+  top: auto;
+  left: auto;
+  right: 15px;
+  bottom: 14px;
+}
+
+/* Kartu hasil peleburan: hijau tua dengan nilai pecahan emas. */
+.pcard--merged {
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid rgba(232, 185, 86, 0.5);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(232, 185, 86, 0.16), transparent 58%),
+    linear-gradient(155deg, #17493e 0%, #09251f 100%);
+  color: var(--gold-soft);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pcard__merged-tag {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(243, 213, 143, 0.66);
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.pcard__fraction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.pcard__value {
+  font-size: 2.75rem;
+}
+
+.pcard__numerator,
+.pcard__denominator {
+  padding: 0 5px;
+  font-size: 1.24rem;
+}
+
+.pcard__fraction-bar {
+  width: 32px;
+  height: 2px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.pcard__expr {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  color: rgba(247, 240, 225, 0.72);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.card-board[data-count='4'] .pcard--merged {
+  gap: 0;
+  padding: 5px;
+}
+
+.card-board[data-count='4'] .pcard__merged-tag,
+.card-board[data-count='4'] .pcard__expr {
+  display: none;
+}
+
+.card-board[data-count='4'] .pcard__fraction {
+  margin-top: 0;
+}
+
+.card-board[data-count='4'] .pcard__value {
+  font-size: 1.9rem;
+}
+
+.card-board[data-count='4'] .pcard__numerator,
+.card-board[data-count='4'] .pcard__denominator {
+  font-size: 1rem;
+}
+
+.card-board[data-count='4'] .pcard__fraction-bar {
+  width: 26px;
+  margin: 3px 0;
+}
+
+.card-board[data-count='3'] .pcard__merged-tag {
+  display: none;
+}
+
+.card-board[data-count='3'] .pcard__fraction {
+  margin-top: 0;
+}
+
+.card-board[data-count='3'] .pcard__value {
+  font-size: 2.2rem;
+}
+
+.card-board[data-count='3'] .pcard__numerator,
+.card-board[data-count='3'] .pcard__denominator {
+  font-size: 1.12rem;
+}
+
+.card-board[data-count='3'] .pcard__expr {
+  font-size: 0.66rem;
+}
+
+.card-board[data-count='2'] .pcard__merged-tag {
+  top: 9px;
+  font-size: 0.62rem;
+}
+
+.card-board[data-count='2'] .pcard__value {
+  font-size: 2.7rem;
+}
+
+.card-board[data-count='2'] .pcard__numerator,
+.card-board[data-count='2'] .pcard__denominator {
+  font-size: 1.24rem;
+}
+
+.card-board[data-count='2'] .pcard__expr {
+  font-size: 0.72rem;
+}
+
+.card-board[data-count='1'] .pcard--merged {
+  gap: 6px;
+  padding: 14px;
+}
+
+.card-board[data-count='1'] .pcard__merged-tag {
+  top: 16px;
+  font-size: 0.68rem;
+}
+
+.card-board[data-count='1'] .pcard__fraction {
+  margin-top: 14px;
+}
+
+.card-board[data-count='1'] .pcard__value {
+  font-size: 3.6rem;
+}
+
+.card-board[data-count='1'] .pcard__numerator,
+.card-board[data-count='1'] .pcard__denominator {
+  font-size: 1.62rem;
+}
+
+.card-board[data-count='1'] .pcard__fraction-bar {
+  width: 46px;
+  margin: 6px 0;
+}
+
+.card-board[data-count='1'] .pcard__expr {
+  font-size: 0.82rem;
+}
+
+/* Kartu yang bisa diketuk saat pembuktian. */
+.pcard--button {
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pcard--button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.pcard.is-selected {
+  z-index: 2;
+  border-color: var(--gold-bright);
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 0 3px rgba(232, 185, 86, 0.74),
+    0 16px 28px rgba(0, 0, 0, 0.4);
+}
+
+@media (hover: hover) {
+  .pcard--button:not(:disabled):not(.is-selected):hover {
+    border-color: rgba(232, 185, 86, 0.7);
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard.is-selected {
+    transition: none;
+  }
+}

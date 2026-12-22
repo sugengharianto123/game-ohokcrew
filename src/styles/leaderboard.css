@@ -1,0 +1,95 @@
+/* Leaderboard langsung (dialog) yang bisa dibuka kapan saja dari header. */
+.leaderboard-overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-right: max(18px, env(safe-area-inset-right));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  padding-left: max(18px, env(safe-area-inset-left));
+  overflow-y: auto;
+  background: rgba(2, 10, 8, 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overscroll-behavior: contain;
+  animation: fadeIn 0.18s ease both;
+}
+
+.leaderboard-sheet {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  padding: 28px 26px 26px;
+  border: 1px solid rgba(232, 185, 86, 0.28);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(232, 185, 86, 0.12), transparent 62%),
+    linear-gradient(165deg, #164539 0%, #0a2a23 55%, #071d18 100%);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  animation: rise 0.24s ease both;
+}
+
+.leaderboard-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.leaderboard-sheet__head h2 {
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.leaderboard-sheet__close {
+  width: 46px;
+  height: 46px;
+  border-color: var(--line-strong);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  font-size: 1.6rem;
+}
+
+.leaderboard-sheet__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cream);
+}
+
+.leaderboard-sheet__note {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.58;
+}
+
+.leaderboard-sheet .standings-list {
+  max-width: none;
+}
+
+.leaderboard-sheet .points-note {
+  max-width: none;
+  margin: 18px auto 22px;
+}
+
+@media (max-width: 380px) {
+  .leaderboard-sheet {
+    padding: 22px 16px 20px;
+    border-radius: 24px;
+  }
+
+  .leaderboard-overlay {
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+}
