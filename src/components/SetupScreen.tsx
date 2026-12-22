@@ -15,12 +15,13 @@ interface OnlineSetupOptions {
 
 interface SetupScreenProps {
   onStart: (names: string[]) => void
+  onBackToMenu?: () => void
   online?: OnlineSetupOptions
 }
 
 const MAX_NAME_LENGTH = 16
 
-export default function SetupScreen({ onStart, online }: SetupScreenProps) {
+export default function SetupScreen({ onStart, onBackToMenu, online }: SetupScreenProps) {
   const [mode, setMode] = useState<'local' | 'online'>(
     online?.initialRoomCode ? 'online' : 'local',
   )
@@ -108,6 +109,11 @@ export default function SetupScreen({ onStart, online }: SetupScreenProps) {
 
   return (
     <section className="setup">
+      {onBackToMenu !== undefined && (
+        <button type="button" className="back-link" onClick={onBackToMenu}>
+          <span aria-hidden="true">←</span> Menu
+        </button>
+      )}
       <header className="hero">
         <div className="hero__suits" aria-hidden="true">
           <span>♠</span>
@@ -115,10 +121,11 @@ export default function SetupScreen({ onStart, online }: SetupScreenProps) {
           <span>♦</span>
           <span>♣</span>
         </div>
+        <p className="hero__kicker">Kejar 21</p>
         <h1 className="hero__title">
-          Kejar <span>21</span>
+          Roli<span>kuran</span>
         </h1>
-        <p className="hero__tagline">Empat kartu. Satu target. Satu HP di tengah meja.</p>
+        <p className="hero__tagline">Empat kartu. Satu target 21. Satu HP di tengah meja.</p>
       </header>
 
       <div className="panel setup-panel">

@@ -36,11 +36,21 @@
   color: #f08a7d;
 }
 
+.hero__kicker {
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .hero__title {
   margin: 0;
   color: var(--cream);
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 14vw, 4.6rem);
+  font-size: clamp(2.7rem, 13vw, 4.3rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -48,7 +58,6 @@
 }
 
 .hero__title span {
-  margin-left: 0.06em;
   color: var(--gold);
   font-style: italic;
 }

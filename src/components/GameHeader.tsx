@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Phase } from '../game/types'
 import { CARDS_PER_ROUND, ROUNDS_PER_GAME } from '../logic/deck'
 
@@ -9,6 +10,7 @@ interface GameHeaderProps {
     roomCode: string
     onlineCount: number
     onLeave: () => void
+    onBackToLobby?: () => void
   }
 }
 
@@ -18,13 +20,14 @@ export default function GameHeader({
   onOpenLeaderboard,
   roomBadge,
 }: GameHeaderProps) {
+  const [confirmLobby, setConfirmLobby] = useState(false)
   const totalRounds = ROUNDS_PER_GAME
   const remainingCards = Math.max(0, (totalRounds - (roundIndex + 1)) * CARDS_PER_ROUND)
 
   return (
     <header className="game-header">
       <div className="game-header__top">
-        <div className="brand" aria-label="Kejar 21">
+        <div className="brand" aria-label="Rolikuran">
           <span className="brand__suits" aria-hidden="true">
             <span>♠</span>
             <span>♥</span>
@@ -32,7 +35,7 @@ export default function GameHeader({
             <span>♣</span>
           </span>
           <span className="brand__title">
-            Kejar <b>21</b>
+            Roli<b>kuran</b>
           </span>
         </div>
 
@@ -64,6 +67,15 @@ export default function GameHeader({
                 <span className="meta-pill meta-pill--room">
                   {roomBadge.roomCode} · {roomBadge.onlineCount} online
                 </span>
+                {roomBadge.onBackToLobby !== undefined && (
+                  <button
+                    type="button"
+                    className="btn btn--danger btn--compact room-leave-mini"
+                    onClick={() => setConfirmLobby((prev) => !prev)}
+                  >
+                    Akhiri
+                  </button>
+                )}
                 <button
                   type="button"
                   className="btn btn--ghost btn--compact room-leave-mini"
@@ -76,6 +88,30 @@ export default function GameHeader({
               <span className="meta-deck">Sisa kartu: {remainingCards}</span>
             )}
           </div>
+          {confirmLobby && roomBadge?.onBackToLobby !== undefined && (
+            <div className="confirm-box room-end-confirm" role="group" aria-label="Konfirmasi akhiri game">
+              <p>Akhiri game sekarang dan kembalikan semua pemain ke lobi room?</p>
+              <div className="confirm-box__actions">
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--compact"
+                  onClick={() => setConfirmLobby(false)}
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--danger-solid btn--compact"
+                  onClick={() => {
+                    setConfirmLobby(false)
+                    roomBadge.onBackToLobby?.()
+                  }}
+                >
+                  Ya, ke lobi
+                </button>
+              </div>
+            </div>
+          )}
           <div className="round-pips" aria-hidden="true">
             {Array.from({ length: totalRounds }, (_, index) => (
               <span

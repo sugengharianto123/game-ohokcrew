@@ -12,10 +12,10 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         id: '/game-ohokcrew/',
-        name: 'Kejar 21',
-        short_name: 'Kejar 21',
+        name: 'Rolikuran',
+        short_name: 'Rolikuran',
         description:
-          'Game kartu 21 untuk nongkrong. Satu HP di tengah meja, tanpa perlu mengetik.',
+          'Rolikuran — game kartu 21 untuk nongkrong. Satu HP di tengah meja, tanpa perlu mengetik.',
         lang: 'id',
         start_url: '/game-ohokcrew/',
         scope: '/game-ohokcrew/',

@@ -1,0 +1,288 @@
+/* Halaman menu utama dan placeholder game berikutnya. */
+.menu-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(8px, 4vh, 34px) 0 20px;
+  animation: rise 0.26s ease both;
+}
+
+.menu-hero {
+  margin-bottom: clamp(24px, 5vh, 38px);
+  text-align: center;
+}
+
+.menu-hero .hero__suits {
+  margin-bottom: 14px;
+}
+
+.menu-hero__title {
+  margin-top: 8px;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 11vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.menu-hero__title span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.menu-hero__tagline {
+  max-width: 420px;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.game-tile {
+  --tile-accent: var(--gold);
+  --tile-accent-soft: rgba(232, 185, 86, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 16px 12px 17px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.032));
+  color: var(--cream);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.14s ease,
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.game-tile--poker {
+  --tile-accent: #ff9d90;
+  --tile-accent-soft: rgba(255, 157, 144, 0.13);
+}
+
+.game-tile:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+.game-tile__icon {
+  display: block;
+  width: min(100%, 148px);
+  margin-bottom: 8px;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+}
+
+.game-tile__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-tile__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5.6vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.game-tile__meta {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.game-tile__status {
+  margin-top: 7px;
+  padding: 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--tile-accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--tile-accent-soft);
+  color: var(--tile-accent);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.game-tile.is-coming-soon {
+  border-style: dashed;
+}
+
+.game-tile.is-coming-soon .game-tile__icon {
+  filter: saturate(0.82);
+}
+
+.menu-footnote {
+  margin-top: 26px;
+  color: var(--muted-2);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Tombol kembali ke menu yang dipakai di beberapa layar. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cream-dim);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.back-link:hover {
+  border-color: rgba(232, 185, 86, 0.45);
+  background: rgba(255, 255, 255, 0.095);
+}
+
+/* Layar placeholder Poker. */
+.soon-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.soon-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px auto 26px;
+  text-align: center;
+}
+
+.soon-hero__icon {
+  display: block;
+  width: 132px;
+  margin-bottom: 16px;
+  aspect-ratio: 1;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+}
+
+.soon-hero__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.soon-hero__title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 10vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.soon-badge {
+  margin-top: 12px;
+  padding: 5px 13px;
+  border: 1px solid rgba(255, 157, 144, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 157, 144, 0.12);
+  color: #ffc2b9;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.soon-hero .lede {
+  max-width: 430px;
+}
+
+.soon-panel {
+  text-align: center;
+}
+
+.soon-panel__note {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.soon-panel__note strong {
+  color: var(--gold-soft);
+}
+
+.soon-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 359px) {
+  .game-grid {
+    gap: 10px;
+  }
+
+  .game-tile {
+    padding: 12px 9px 15px;
+    border-radius: 22px;
+  }
+
+  .game-tile__icon {
+    width: min(100%, 118px);
+    border-radius: 24px;
+  }
+
+  .game-tile__meta {
+    font-size: 0.68rem;
+  }
+
+  .game-tile__status {
+    padding: 4px 9px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (hover: hover) {
+  .game-tile:hover {
+    border-color: color-mix(in srgb, var(--tile-accent) 55%, transparent);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    transform: translateY(-2px);
+  }
+}

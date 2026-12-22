@@ -1,10 +1,20 @@
-# Kejar 21
+# Rolikuran
 
-Game kartu untuk nongkrong: **empat kartu, satu target 21, satu HP di tengah meja.** Semua pemain berpikir dan menekan nama di layar tanpa perlu mengetik jawaban; operator hanya dipakai saat membuktikan.
+Kumpulan game kartu untuk nongkrong. Halaman pertama adalah **menu utama berikon**; game pertama yang sudah bisa dimainkan adalah **Rolikuran** (Kejar 21): **empat kartu, satu target 21, satu HP di tengah meja.** Semua pemain berpikir dan menekan nama di layar tanpa perlu mengetik jawaban; operator hanya dipakai saat membuktikan. Slot game kedua, **Poker**, sudah disiapkan di menu sebagai placeholder untuk dikembangkan berikutnya.
 
 Dibangun sebagai web app mobile-first dengan React 19, TypeScript strict, Vite 8, `useReducer`, dan CSS biasa. Bisa dipasang sebagai PWA dan tetap jalan saat offline setelah kunjungan pertama.
 
-## Fitur
+## Menu game dan menambah game baru
+
+- Halaman awal menampilkan ikon besar tiap game: **Rolikuran** (siap dimainkan) dan **Poker** (segera hadir).
+- Daftar game berasal dari `src/games/catalog.ts` (`GAME_CATALOG`). Ikon digambar inline SVG di `src/components/GameIcon.tsx` lewat `src/components/GameMenuScreen.tsx`.
+- `src/App.tsx` hanya mengatur navigasi `menu → game`, sedangkan seluruh alur Rolikuran berada di `src/games/rolikuran/RolikuranGame.tsx`.
+- Jika ada permainan Rolikuran tersimpan di `localStorage`, kartu Rolikuran di menu menampilkan status **Lanjutkan**.
+- Tautan undangan online `?room=KODE` tetap langsung membuka Rolikuran tanpa melewati menu.
+- Placeholder Poker ada di `src/games/poker/PokerPlaceholderScreen.tsx`; panduan ringkas menambah game ada di `src/games/README.md`.
+- Kunci penyimpanan lama (`kejar-21:game:v2` dan `kejar-21:online:v1`) dipertahankan agar simpanan dan sesi online yang sudah ada tidak hilang.
+
+## Fitur Rolikuran (Kejar 21)
 
 - **2–8 pemain** dalam satu perangkat, nama bebas (tidak boleh kosong, duplikat, atau lebih dari 16 karakter).
 - **13 ronde × 4 kartu = 52 kartu** remi tanpa joker, diacak Fisher-Yates, kartu bekas tidak dipakai ulang. **Setiap ronde dijamin punya solusi 21**: setelah dikocok, ronde yang belum solvable diperbaiki dengan menukar kartu antar ronde, dengan partisi cadangan teruji bila perlu.
@@ -136,15 +146,25 @@ Catatan penting:
 ├── public/                        # favicon.svg, ikon PWA 192/512, apple-touch-icon
 ├── src/
 │   ├── main.tsx                   # mount React + registrasi service worker
-│   ├── App.tsx                    # perakitan layar + useReducer + simpan otomatis
+│   ├── App.tsx                    # navigasi menu utama <-> game
 │   ├── index.css                  # token desain, reset, komponen dasar (skala dasar 18px)
-│   ├── styles/                    # cards, setup, game, proof, results, leaderboard
+│   ├── styles/                    # menu, cards, setup, game, proof, results, leaderboard, online
+│   ├── games/
+│   │   ├── README.md              # panduan menambah game baru
+│   │   ├── catalog.ts             # daftar game untuk menu utama
+│   │   ├── catalog.test.ts        # test katalog game
+│   │   ├── rolikuran/
+│   │   │   └── RolikuranGame.tsx  # runtime Rolikuran (lokal + online)
+│   │   └── poker/
+│   │       └── PokerPlaceholderScreen.tsx # placeholder Poker "Segera hadir"
 │   ├── components/
+│   │   ├── GameMenuScreen.tsx     # halaman menu utama berikon
+│   │   ├── GameIcon.tsx           # ikon SVG tiap game
 │   │   ├── GameHeader.tsx         # nomor ronde, sisa kartu, progres 13 ronde, tombol Leaderboard
 │   │   ├── LeaderboardDialog.tsx  # dialog leaderboard langsung (peringkat sementara)
 │   │   ├── PlayingCard.tsx        # kartu remi digambar CSS
 │   │   ├── ProofCardView.tsx      # kartu asli / kartu hasil peleburan pecahan
-│   │   ├── SetupScreen.tsx        # input 2–8 nama pemain
+│   │   ├── SetupScreen.tsx        # input 2–8 nama pemain + tombol kembali ke menu
 │   │   ├── ThinkingScreen.tsx     # tahap MIKIR
 │   │   ├── ProofScreen.tsx        # tahap PEMBUKTIAN + timer 30 detik
 │   │   ├── ResultScreen.tsx       # HASIL ronde
@@ -174,8 +194,9 @@ Catatan penting:
 
 ## Cakupan pengujian
 
-`npm test` menjalankan 9 berkas uji dengan 53 test (Vitest, environment Node):
+`npm test` menjalankan 11 berkas uji dengan 63 test (Vitest, environment Node):
 
+- `catalog.test.ts`: id game unik, data katalog terisi, Rolikuran siap main dan Poker terdaftar sebagai game berikutnya.
 - `fraction.test.ts`: penyederhanaan, tanda, operasi eksak, penolakan pembagian nol.
 - `deck.test.ts`: 52 kartu unik dan bernilai benar, 13 ronde = 52 kartu tanpa duplikat, Fisher-Yates.
 - `solvableDeals.test.ts`: partisi cadangan valid dan solvable; puluhan seed acak selalu menghasilkan 13 ronde × 4 kartu, 52 kartu unik, dan setiap ronde punya solusi 21.
@@ -188,4 +209,4 @@ Catatan penting:
 
 ## Teknologi
 
-React 19 · TypeScript 7 (strict, `erasableSyntaxOnly`) · Vite 8 · `vite-plugin-pwa` · Vitest · oxlint · CSS biasa tanpa framework UI. Tanpa backend, tanpa router, tanpa library UI. Semua logika permainan berada di `src/logic/` dan `src/game/` yang bebas React.
+React 19 · TypeScript 7 (strict, `erasableSyntaxOnly`) · Vite 8 · `vite-plugin-pwa` · Vitest · oxlint · CSS biasa tanpa framework UI. Tanpa router dan tanpa library UI; navigasi menu memakai state di `App.tsx`. Semua logika permainan Rolikuran berada di `src/logic/` dan `src/game/` yang bebas React, dan tiap game baru bisa ditempatkan di folder `src/games/<id>/` masing-masing.
