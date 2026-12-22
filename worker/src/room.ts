@@ -430,10 +430,8 @@ export class GameRoomDO extends DurableObject<Env> {
           sendError(ws, 'NOT_HOST', 'Hanya host yang bisa kembali ke lobi.')
           return
         }
-        nextGame = gameReducer(room.game, { type: 'BACK_TO_SETUP' })
-        if (nextGame.phase === 'setup') {
-          room.members = room.members.map((m) => ({ ...m, seatPlayerId: null }))
-        }
+        nextGame = createInitialState()
+        room.members = room.members.map((m) => ({ ...m, seatPlayerId: null }))
         break
       }
 
