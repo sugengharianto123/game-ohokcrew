@@ -7,9 +7,18 @@ interface ResultScreenProps {
   players: readonly Player[]
   totalRounds: number
   onNext: () => void
+  online?: {
+    isHost: boolean
+  }
 }
 
-export default function ResultScreen({ result, players, totalRounds, onNext }: ResultScreenProps) {
+export default function ResultScreen({
+  result,
+  players,
+  totalRounds,
+  onNext,
+  online,
+}: ResultScreenProps) {
   const playerById = new Map(players.map((player) => [player.id, player]))
   const isLastRound = result.roundNumber >= totalRounds
 
@@ -100,18 +109,28 @@ export default function ResultScreen({ result, players, totalRounds, onNext }: R
       </ul>
 
       <div className="next-box">
-        <button
-          type="button"
-          className="btn btn--primary btn--block btn--large"
-          onClick={onNext}
-        >
-          Lanjut
-        </button>
-        <p className="hint hint--center">
-          {isLastRound
-            ? 'Lanjut untuk melihat klasemen akhir.'
-            : `Ronde ${result.roundNumber + 1} baru dimulai setelah kamu menekan Lanjut.`}
-        </p>
+        {online === undefined || online.isHost ? (
+          <>
+            <button
+              type="button"
+              className="btn btn--primary btn--block btn--large"
+              onClick={onNext}
+            >
+              Lanjut
+            </button>
+            <p className="hint hint--center">
+              {isLastRound
+                ? 'Lanjut untuk melihat klasemen akhir.'
+                : `Ronde ${result.roundNumber + 1} baru dimulai setelah kamu menekan Lanjut.`}
+            </p>
+          </>
+        ) : (
+          <p className="waiting-note">
+            {isLastRound
+              ? 'Menunggu host membuka klasemen akhir…'
+              : `Menunggu host memulai ronde ${result.roundNumber + 1}…`}
+          </p>
+        )}
       </div>
     </section>
   )

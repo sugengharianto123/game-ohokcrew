@@ -36,6 +36,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_ONLINE_API_URL: ${{ vars.VITE_ONLINE_API_URL }}
 
       - name: Konfigurasi Pages
         uses: actions/configure-pages@v5

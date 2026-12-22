@@ -5,12 +5,18 @@ interface GameHeaderProps {
   phase: Phase
   roundIndex: number
   onOpenLeaderboard: () => void
+  roomBadge?: {
+    roomCode: string
+    onlineCount: number
+    onLeave: () => void
+  }
 }
 
 export default function GameHeader({
   phase,
   roundIndex,
   onOpenLeaderboard,
+  roomBadge,
 }: GameHeaderProps) {
   const totalRounds = ROUNDS_PER_GAME
   const remainingCards = Math.max(0, (totalRounds - (roundIndex + 1)) * CARDS_PER_ROUND)
@@ -53,7 +59,22 @@ export default function GameHeader({
             <span className="meta-pill">
               Ronde {roundIndex + 1}/{totalRounds}
             </span>
-            <span className="meta-deck">Sisa kartu: {remainingCards}</span>
+            {roomBadge !== undefined ? (
+              <span className="room-header-badge">
+                <span className="meta-pill meta-pill--room">
+                  {roomBadge.roomCode} · {roomBadge.onlineCount} online
+                </span>
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--compact room-leave-mini"
+                  onClick={roomBadge.onLeave}
+                >
+                  Keluar
+                </button>
+              </span>
+            ) : (
+              <span className="meta-deck">Sisa kartu: {remainingCards}</span>
+            )}
           </div>
           <div className="round-pips" aria-hidden="true">
             {Array.from({ length: totalRounds }, (_, index) => (

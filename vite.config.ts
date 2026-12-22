@@ -4,21 +4,21 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/kejar-21/',
+  base: '/game-ohokcrew/',
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        id: '/kejar-21/',
+        id: '/game-ohokcrew/',
         name: 'Kejar 21',
         short_name: 'Kejar 21',
         description:
           'Game kartu 21 untuk nongkrong. Satu HP di tengah meja, tanpa perlu mengetik.',
         lang: 'id',
-        start_url: '/kejar-21/',
-        scope: '/kejar-21/',
+        start_url: '/game-ohokcrew/',
+        scope: '/game-ohokcrew/',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#0a2622',

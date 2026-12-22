@@ -6,6 +6,10 @@ interface StandingsScreenProps {
   players: readonly Player[]
   onPlayAgain: () => void
   onNewPlayers: () => void
+  online?: {
+    isHost: boolean
+    onLeaveRoom: () => void
+  }
 }
 
 function joinNames(names: readonly string[]): string {
@@ -19,6 +23,7 @@ export default function StandingsScreen({
   players,
   onPlayAgain,
   onNewPlayers,
+  online,
 }: StandingsScreenProps) {
   const ranked = rankPlayers(players)
   const topScore = ranked[0]?.player.score ?? 0
@@ -85,19 +90,34 @@ export default function StandingsScreen({
       </p>
 
       <div className="standings-actions">
-        <button
-          type="button"
-          className="btn btn--primary btn--block btn--large"
-          onClick={onPlayAgain}
-        >
-          Main Lagi
-        </button>
-        <p className="hint hint--center">
-          Main Lagi mengocok ulang 52 kartu dan mengembalikan semua poin ke 0. Nama tetap.
-        </p>
-        <button type="button" className="btn btn--ghost btn--block" onClick={onNewPlayers}>
-          Ganti Pemain
-        </button>
+        {online === undefined || online.isHost ? (
+          <>
+            <button
+              type="button"
+              className="btn btn--primary btn--block btn--large"
+              onClick={onPlayAgain}
+            >
+              Main Lagi
+            </button>
+            <p className="hint hint--center">
+              Main Lagi mengocok ulang 52 kartu dan mengembalikan semua poin ke 0. Nama tetap.
+            </p>
+            <button type="button" className="btn btn--ghost btn--block" onClick={onNewPlayers}>
+              {online !== undefined ? 'Kembali ke Lobi' : 'Ganti Pemain'}
+            </button>
+          </>
+        ) : (
+          <p className="waiting-note">Menunggu host memulai ulang atau kembali ke lobi…</p>
+        )}
+        {online !== undefined && (
+          <button
+            type="button"
+            className="btn btn--ghost btn--block online-leave-btn"
+            onClick={online.onLeaveRoom}
+          >
+            Keluar Room
+          </button>
+        )}
       </div>
     </section>
   )

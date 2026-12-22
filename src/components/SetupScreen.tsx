@@ -1,20 +1,71 @@
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { MAX_PLAYERS, MIN_PLAYERS } from '../game/reducer'
+import { isValidRoomCode, normalizePlayerName, validatePlayerName } from '../online/protocol'
+import { isOnlineConfigured } from '../online/useOnlineRoom'
+
+interface OnlineSetupOptions {
+  initialRoomCode: string | null
+  status: string
+  error: string | null
+  onCreateRoom: (name: string) => void
+  onJoinRoom: (roomCode: string, name: string) => void
+  onClearError: () => void
+}
 
 interface SetupScreenProps {
   onStart: (names: string[]) => void
+  online?: OnlineSetupOptions
 }
 
 const MAX_NAME_LENGTH = 16
 
-export default function SetupScreen({ onStart }: SetupScreenProps) {
+export default function SetupScreen({ onStart, online }: SetupScreenProps) {
+  const [mode, setMode] = useState<'local' | 'online'>(
+    online?.initialRoomCode ? 'online' : 'local',
+  )
+  const [onlineAction, setOnlineAction] = useState<'create' | 'join'>(
+    online?.initialRoomCode ? 'join' : 'create',
+  )
+  const [onlineName, setOnlineName] = useState('')
+  const [roomCode, setRoomCode] = useState(online?.initialRoomCode ?? '')
+  const [onlineFormError, setOnlineFormError] = useState<string | null>(null)
   const [names, setNames] = useState<string[]>([])
   const [draft, setDraft] = useState('')
   const [error, setError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const inputId = useId()
   const errorId = useId()
+  const onlineNameId = useId()
+  const roomCodeId = useId()
+  const onlineErrorId = useId()
+
+  const isOffline = typeof navigator !== 'undefined' && !navigator.onLine
+  const isBusy = online?.status === 'connecting' || online?.status === 'reconnecting'
+  const displayedOnlineError = onlineFormError ?? online?.error ?? null
+
+  function handleOnlineSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (online === undefined) return
+    const normalizedName = normalizePlayerName(onlineName)
+    const nameErr = validatePlayerName(normalizedName, [])
+    if (nameErr !== null) {
+      setOnlineFormError(nameErr)
+      return
+    }
+    if (onlineAction === 'join') {
+      const code = roomCode.trim().toUpperCase()
+      if (!isValidRoomCode(code)) {
+        setOnlineFormError('Kode room harus 5 karakter (tanpa 0, O, 1, I).')
+        return
+      }
+      setOnlineFormError(null)
+      online.onJoinRoom(code, normalizedName)
+      return
+    }
+    setOnlineFormError(null)
+    online.onCreateRoom(normalizedName)
+  }
 
   function handleAdd(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -71,6 +122,138 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
       </header>
 
       <div className="panel setup-panel">
+        {online !== undefined && (
+          <div className="mode-tabs" role="tablist" aria-label="Pilih mode bermain">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'local'}
+              className={`mode-tab ${mode === 'local' ? 'is-active' : ''}`}
+              onClick={() => {
+                setMode('local')
+                setOnlineFormError(null)
+                online.onClearError()
+              }}
+            >
+              1 Perangkat
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'online'}
+              className={`mode-tab ${mode === 'online' ? 'is-active' : ''}`}
+              onClick={() => setMode('online')}
+            >
+              Online
+            </button>
+          </div>
+        )}
+
+        {mode === 'online' && online !== undefined ? (
+          <div className="online-setup">
+            {!isOnlineConfigured ? (
+              <p className="online-notice">
+                Mode online belum dikonfigurasi pada build ini. Gunakan mode{' '}
+                <strong>1 Perangkat</strong>.
+              </p>
+            ) : isOffline ? (
+              <p className="online-notice">
+                Kamu sedang offline. Gunakan mode <strong>1 Perangkat</strong> untuk tetap
+                bermain.
+              </p>
+            ) : (
+              <>
+                <div className="online-subtabs" role="group" aria-label="Aksi room online">
+                  <button
+                    type="button"
+                    className={`btn btn--compact ${onlineAction === 'create' ? 'btn--gold' : 'btn--ghost'}`}
+                    onClick={() => {
+                      setOnlineAction('create')
+                      setOnlineFormError(null)
+                      online.onClearError()
+                    }}
+                  >
+                    Buat Room
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn btn--compact ${onlineAction === 'join' ? 'btn--gold' : 'btn--ghost'}`}
+                    onClick={() => {
+                      setOnlineAction('join')
+                      setOnlineFormError(null)
+                      online.onClearError()
+                    }}
+                  >
+                    Gabung Room
+                  </button>
+                </div>
+
+                <form className="online-form" onSubmit={handleOnlineSubmit} noValidate>
+                  <label className="field-label" htmlFor={onlineNameId}>
+                    Nama kamu
+                  </label>
+                  <input
+                    id={onlineNameId}
+                    className="text-input"
+                    type="text"
+                    value={onlineName}
+                    onChange={(event) => {
+                      setOnlineName(event.target.value)
+                      if (onlineFormError !== null) setOnlineFormError(null)
+                      if (online.error !== null) online.onClearError()
+                    }}
+                    placeholder="Contoh: Budi"
+                    maxLength={24}
+                    autoComplete="off"
+                    autoCapitalize="words"
+                  />
+
+                  {onlineAction === 'join' && (
+                    <>
+                      <label className="field-label" htmlFor={roomCodeId}>
+                        Kode room (5 karakter)
+                      </label>
+                      <input
+                        id={roomCodeId}
+                        className="text-input room-code-input"
+                        type="text"
+                        value={roomCode}
+                        onChange={(event) => {
+                          setRoomCode(event.target.value.toUpperCase().slice(0, 5))
+                          if (onlineFormError !== null) setOnlineFormError(null)
+                          if (online.error !== null) online.onClearError()
+                        }}
+                        placeholder="K7M4P"
+                        maxLength={5}
+                        autoComplete="off"
+                        autoCapitalize="characters"
+                      />
+                    </>
+                  )}
+
+                  {displayedOnlineError !== null && (
+                    <p id={onlineErrorId} className="form-error" role="alert">
+                      {displayedOnlineError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="btn btn--primary btn--block btn--large"
+                    disabled={isBusy}
+                  >
+                    {isBusy
+                      ? 'Menghubungkan…'
+                      : onlineAction === 'create'
+                        ? 'Buat Room'
+                        : 'Gabung Room'}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        ) : (
+          <>
         <div className="panel__head">
           <h2>Siapa yang main?</h2>
           <span className="counter">
@@ -151,6 +334,8 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
           <p className="hint hint--center">
             Butuh minimal {MIN_PLAYERS} pemain untuk mulai.
           </p>
+        )}
+          </>
         )}
       </div>
 

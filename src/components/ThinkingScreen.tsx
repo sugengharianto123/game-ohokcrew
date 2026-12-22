@@ -13,6 +13,12 @@ interface ThinkingScreenProps {
   onFinishThinking: () => void
   onSurrenderAll: () => void
   onSkipRound: () => void
+  online?: {
+    selfPlayerId: string | null
+    isHost: boolean
+    connectedPlayerIds: ReadonlySet<string>
+    onBuzz: () => void
+  }
 }
 
 export default function ThinkingScreen({
@@ -25,6 +31,7 @@ export default function ThinkingScreen({
   onFinishThinking,
   onSurrenderAll,
   onSkipRound,
+  online,
 }: ThinkingScreenProps) {
   const [confirmAll, setConfirmAll] = useState(false)
   const playerName = (id: string) => players.find((player) => player.id === id)?.name ?? 'Pemain'
@@ -59,17 +66,27 @@ export default function ThinkingScreen({
             Lewati ronde ini. Semua pemain otomatis mendapat <strong>0 poin</strong>, lalu
             lanjut ke hasil ronde.
           </p>
-          <button
-            type="button"
-            className="btn btn--primary btn--block btn--large"
-            onClick={onSkipRound}
-          >
-            Lewati Ronde (Semua 0)
-          </button>
+          {online === undefined || online.isHost ? (
+            <button
+              type="button"
+              className="btn btn--primary btn--block btn--large"
+              onClick={onSkipRound}
+            >
+              Lewati Ronde (Semua 0)
+            </button>
+          ) : (
+            <p className="waiting-note">Menunggu host melewati ronde…</p>
+          )}
         </div>
       </section>
     )
   }
+
+  const selfOrderIndex =
+    online !== undefined && online.selfPlayerId !== null
+      ? pressOrder.indexOf(online.selfPlayerId)
+      : -1
+  const selfPressed = selfOrderIndex >= 0
 
   return (
     <section className="screen thinking-screen">
@@ -105,44 +122,88 @@ export default function ThinkingScreen({
       </div>
 
       <div className="section-head">
-        <h3>Tekan namamu</h3>
+        <h3>{online !== undefined ? 'Status pemain' : 'Tekan namamu'}</h3>
         <span className="counter">
           {pressOrder.length}/{players.length} sudah
         </span>
       </div>
 
-      <div className="player-grid">
-        {players.map((player) => {
-          const orderIndex = pressOrder.indexOf(player.id)
-          const pressed = orderIndex >= 0
-          return (
-            <button
-              key={player.id}
-              type="button"
-              className={`player-btn ${pressed ? 'is-pressed' : ''}`}
-              onClick={() => handlePress(player.id)}
-              disabled={pressed}
-              aria-label={
-                pressed
-                  ? `${player.name}, sudah menekan urutan ${orderIndex + 1}`
-                  : `${player.name}, tekan kalau sudah tahu`
-              }
-            >
-              <span className="player-btn__name">{player.name}</span>
-              {pressed ? (
-                <span className="player-btn__badge" aria-hidden="true">
-                  #{orderIndex + 1}
-                </span>
-              ) : (
-                <span className="player-btn__dot" aria-hidden="true" />
-              )}
-            </button>
-          )
-        })}
-      </div>
+      {online !== undefined ? (
+        <>
+          <button
+            type="button"
+            className={`btn btn--block btn--large buzz-btn ${selfPressed ? 'btn--ghost' : 'btn--gold'}`}
+            onClick={online.onBuzz}
+            disabled={selfPressed || online.selfPlayerId === null}
+          >
+            {selfPressed ? `Sudah menekan (#${selfOrderIndex + 1})` : 'Saya Tahu!'}
+          </button>
+
+          <div className="player-grid player-grid--status">
+            {players.map((player) => {
+              const orderIndex = pressOrder.indexOf(player.id)
+              const pressed = orderIndex >= 0
+              const isConnected = online.connectedPlayerIds.has(player.id)
+              return (
+                <div
+                  key={player.id}
+                  className={`player-btn player-status-chip ${pressed ? 'is-pressed' : ''}`}
+                >
+                  <span className="player-btn__name online-member-name">
+                    <span
+                      className={`online-dot ${isConnected ? 'is-online' : 'is-offline'}`}
+                      aria-label={isConnected ? 'Online' : 'Offline'}
+                    />
+                    <span>{player.name}</span>
+                  </span>
+                  {pressed ? (
+                    <span className="player-btn__badge" aria-hidden="true">
+                      #{orderIndex + 1}
+                    </span>
+                  ) : (
+                    <span className="player-btn__dot" aria-hidden="true" />
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </>
+      ) : (
+        <div className="player-grid">
+          {players.map((player) => {
+            const orderIndex = pressOrder.indexOf(player.id)
+            const pressed = orderIndex >= 0
+            return (
+              <button
+                key={player.id}
+                type="button"
+                className={`player-btn ${pressed ? 'is-pressed' : ''}`}
+                onClick={() => handlePress(player.id)}
+                disabled={pressed}
+                aria-label={
+                  pressed
+                    ? `${player.name}, sudah menekan urutan ${orderIndex + 1}`
+                    : `${player.name}, tekan kalau sudah tahu`
+                }
+              >
+                <span className="player-btn__name">{player.name}</span>
+                {pressed ? (
+                  <span className="player-btn__badge" aria-hidden="true">
+                    #{orderIndex + 1}
+                  </span>
+                ) : (
+                  <span className="player-btn__dot" aria-hidden="true" />
+                )}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       <div className="thinking-controls">
-        {pressOrder.length === 0 ? (
+        {online !== undefined && !online.isHost ? (
+          <p className="waiting-note">Menunggu host atau pemain lain selesai menekan…</p>
+        ) : pressOrder.length === 0 ? (
           showConfirm ? (
             <div className="confirm-box" role="group" aria-label="Konfirmasi semua nyerah">
               <p>
@@ -184,11 +245,17 @@ export default function ThinkingScreen({
           )
         ) : (
           <>
-            <div className="control-row control-row--think">
-              <button type="button" className="btn btn--ghost" onClick={onCancelPress}>
-                Batal
-              </button>
-              <button type="button" className="btn btn--primary" onClick={onFinishThinking}>
+            <div className={online !== undefined ? 'control-row' : 'control-row control-row--think'}>
+              {online === undefined && (
+                <button type="button" className="btn btn--ghost" onClick={onCancelPress}>
+                  Batal
+                </button>
+              )}
+              <button
+                type="button"
+                className={`btn btn--primary ${online !== undefined ? 'btn--block' : ''}`}
+                onClick={onFinishThinking}
+              >
                 Sudahi mikir
               </button>
             </div>

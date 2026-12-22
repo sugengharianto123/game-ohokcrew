@@ -86,7 +86,7 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173/kejar-21/` (perhatikan awalan `/kejar-21/`).
+Buka `http://localhost:5173/game-ohokcrew/` (perhatikan awalan `/game-ohokcrew/`).
 
 Perintah lain:
 
@@ -95,7 +95,7 @@ npm test            # Vitest: logika, reducer, validasi localStorage, format sko
 npm run test:watch  # Vitest mode pantau
 npm run lint        # oxlint
 npm run build       # cek tipe (tsc -b) + build produksi + generate service worker
-npm run preview     # pratinjau hasil build di http://localhost:4173/kejar-21/
+npm run preview     # pratinjau hasil build di http://localhost:4173/game-ohokcrew/
 ```
 
 ## Deploy ke GitHub Pages
@@ -106,11 +106,11 @@ Langkah sekali saja di repositori GitHub:
 
 1. Buka **Settings → Pages**.
 2. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
-3. Push ke branch `main`. Setelah workflow selesai, situs tersedia di `https://<username>.github.io/kejar-21/`.
+3. Push ke branch `main`. Setelah workflow selesai, situs tersedia di `https://<username>.github.io/game-ohokcrew/`.
 
 Catatan penting:
 
-- `vite.config.ts` memakai `base: '/kejar-21/'`, dan manifest PWA memakai `start_url`, `scope`, serta `id` `/kejar-21/`. Nama repositori harus `kejar-21` agar path cocok. Jika nama repositori berbeda, ubah `base` di `vite.config.ts` beserta `start_url`, `scope`, dan `id` di blok manifest.
+- `vite.config.ts` memakai `base: '/game-ohokcrew/'`, dan manifest PWA memakai `start_url`, `scope`, serta `id` `/game-ohokcrew/`. Nama repositori harus `game-ohokcrew` agar path cocok. Jika nama repositori berbeda, ubah `base` di `vite.config.ts` beserta `start_url`, `scope`, dan `id` di blok manifest.
 - Workflow memakai Node 22 (versi terbaru 22.x dari `setup-node`); Vite 8 dan Vitest 5 mensyaratkan minimal Node 22.12.
 
 ## Penyimpanan lokal dan PWA
@@ -165,7 +165,7 @@ Catatan penting:
 │   │   └── *.test.ts              # test logika
 │   ├── ui/format.ts               # format skor dan selisih (minus tipografis)
 │   └── vite-env.d.ts
-├── vite.config.ts                 # base '/kejar-21/' + konfigurasi PWA
+├── vite.config.ts                 # base '/game-ohokcrew/' + konfigurasi PWA
 ├── vitest.config.ts
 ├── tsconfig*.json
 ├── .oxlintrc.json
