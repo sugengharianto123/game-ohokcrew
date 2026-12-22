@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register'
 import App from './App'
 import './index.css'
 import './styles/online.css'
+import './games/poker/poker.css'
 
 registerSW({ immediate: true })
 

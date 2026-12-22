@@ -77,7 +77,7 @@ export default function OnlineLobbyScreen({
         )}
       </div>
 
-      <div className="panel">
+      <div className="panel online-lobby__players">
         <div className="panel__head">
           <h2>Pemain</h2>
           <span className="counter">
@@ -90,7 +90,7 @@ export default function OnlineLobbyScreen({
             const isMemberHost = member.memberId === snapshot.hostMemberId
             const isSelf = member.memberId === selfMemberId
             return (
-              <li key={member.memberId} className="setup-player">
+              <li key={member.memberId} className="setup-player online-lobby__player">
                 <span className="setup-player__num" aria-hidden="true">
                   {index + 1}
                 </span>
@@ -108,33 +108,35 @@ export default function OnlineLobbyScreen({
           })}
         </ol>
 
-        {isHost ? (
-          <>
-            <button
-              type="button"
-              className="btn btn--primary btn--block btn--large"
-              onClick={onStart}
-              disabled={!canStart}
-            >
-              Mulai Main
-            </button>
-            {!canStart && (
-              <p className="hint hint--center">
-                Butuh minimal {MIN_ROOM_PLAYERS} pemain untuk mulai.
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="waiting-note">Menunggu host memulai permainan…</p>
-        )}
+        <div className="online-lobby__actions">
+          {isHost ? (
+            <>
+              <button
+                type="button"
+                className="btn btn--primary btn--block btn--large"
+                onClick={onStart}
+                disabled={!canStart}
+              >
+                Mulai Main
+              </button>
+              {!canStart && (
+                <p className="hint hint--center">
+                  Butuh minimal {MIN_ROOM_PLAYERS} pemain untuk mulai.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="waiting-note">Menunggu host memulai permainan…</p>
+          )}
 
-        <button
-          type="button"
-          className="btn btn--ghost btn--block online-leave-btn"
-          onClick={onLeave}
-        >
-          Keluar Room
-        </button>
+          <button
+            type="button"
+            className="btn btn--ghost btn--block online-leave-btn"
+            onClick={onLeave}
+          >
+            Keluar Room
+          </button>
+        </div>
       </div>
     </section>
   )

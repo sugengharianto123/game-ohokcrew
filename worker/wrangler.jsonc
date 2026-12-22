@@ -8,6 +8,10 @@
       {
         "name": "GAME_ROOM",
         "class_name": "GameRoomDO"
+      },
+      {
+        "name": "POKER_ROOM",
+        "class_name": "PokerRoomDO"
       }
     ]
   },
@@ -15,6 +19,10 @@
     {
       "tag": "v1",
       "new_sqlite_classes": ["GameRoomDO"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["PokerRoomDO"]
     }
   ],
   "vars": {

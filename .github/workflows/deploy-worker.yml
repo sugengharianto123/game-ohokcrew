@@ -8,6 +8,7 @@ on:
       - 'src/game/**'
       - 'src/logic/**'
       - 'src/online/protocol.ts'
+      - 'src/games/poker/**'
       - '.github/workflows/deploy-worker.yml'
   workflow_dispatch:
 

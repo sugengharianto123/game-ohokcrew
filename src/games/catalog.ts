@@ -23,8 +23,8 @@ export const GAME_CATALOG: readonly GameCatalogItem[] = [
     id: 'poker',
     name: 'Poker',
     description: 'Meja kartu klasik buat main bareng teman.',
-    meta: 'Game berikutnya',
-    status: 'coming-soon',
+    meta: 'Texas Hold’em · Online · 2–9 pemain',
+    status: 'available',
   },
 ]
 

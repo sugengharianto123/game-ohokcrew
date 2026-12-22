@@ -2,14 +2,16 @@ import { useMemo, useState } from 'react'
 import GameMenuScreen from './components/GameMenuScreen'
 import { loadGame } from './game/storage'
 import type { GameId } from './games/catalog'
-import PokerPlaceholderScreen from './games/poker/PokerPlaceholderScreen'
+import PokerGame from './games/poker/PokerGame'
+import { hasPokerGameParam } from './games/poker/online/session'
 import RolikuranGame from './games/rolikuran/RolikuranGame'
 import { readRoomCodeFromUrl } from './online/session'
 
 type View = 'menu' | GameId
 
 function initialView(): View {
-  // Tautan undangan ?room=KODE langsung membuka Rolikuran mode online.
+  // ?game=poker membuka Poker; tautan lama ?room=KODE tetap membuka Rolikuran.
+  if (hasPokerGameParam()) return 'poker'
   return readRoomCodeFromUrl() !== null ? 'rolikuran' : 'menu'
 }
 
@@ -26,12 +28,7 @@ export default function App() {
   }
 
   if (view === 'poker') {
-    return (
-      <PokerPlaceholderScreen
-        onBack={() => setView('menu')}
-        onPlayRolikuran={() => setView('rolikuran')}
-      />
-    )
+    return <PokerGame onBackToMenu={() => setView('menu')} />
   }
 
   return (
