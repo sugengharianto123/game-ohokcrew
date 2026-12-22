@@ -12,8 +12,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         id: '/game-ohokcrew/',
-        name: 'Rolikuran',
-        short_name: 'Rolikuran',
+        name: 'Ohok Game',
+        short_name: 'Ohok Game',
         description:
           'Rolikuran — game kartu 21 untuk nongkrong. Satu HP di tengah meja, tanpa perlu mengetik.',
         lang: 'id',

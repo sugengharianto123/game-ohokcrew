@@ -1,4 +1,4 @@
-# Rolikuran
+# Ohok Game
 
 Kumpulan game kartu untuk nongkrong. Halaman pertama adalah **menu utama berikon**; game pertama yang sudah bisa dimainkan adalah **Rolikuran** (Kejar 21): **empat kartu, satu target 21, satu HP di tengah meja.** Semua pemain berpikir dan menekan nama di layar tanpa perlu mengetik jawaban; operator hanya dipakai saat membuktikan. Slot game kedua, **Poker**, sudah disiapkan di menu sebagai placeholder untuk dikembangkan berikutnya.
 

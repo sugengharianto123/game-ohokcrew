@@ -196,25 +196,6 @@ export default function SetupScreen({ onStart, onBackToMenu, online }: SetupScre
                 </div>
 
                 <form className="online-form" onSubmit={handleOnlineSubmit} noValidate>
-                  <label className="field-label" htmlFor={onlineNameId}>
-                    Nama kamu
-                  </label>
-                  <input
-                    id={onlineNameId}
-                    className="text-input"
-                    type="text"
-                    value={onlineName}
-                    onChange={(event) => {
-                      setOnlineName(event.target.value)
-                      if (onlineFormError !== null) setOnlineFormError(null)
-                      if (online.error !== null) online.onClearError()
-                    }}
-                    placeholder="Contoh: Budi"
-                    maxLength={24}
-                    autoComplete="off"
-                    autoCapitalize="words"
-                  />
-
                   {onlineAction === 'join' && (
                     <>
                       <label className="field-label" htmlFor={roomCodeId}>
@@ -238,23 +219,46 @@ export default function SetupScreen({ onStart, onBackToMenu, online }: SetupScre
                     </>
                   )}
 
+                  <div className="name-form">
+                    <label className="sr-only" htmlFor={onlineNameId}>
+                      Nama kamu
+                    </label>
+                    <input
+                      id={onlineNameId}
+                      className="text-input"
+                      type="text"
+                      value={onlineName}
+                      onChange={(event) => {
+                        setOnlineName(event.target.value)
+                        if (onlineFormError !== null) setOnlineFormError(null)
+                        if (online.error !== null) online.onClearError()
+                      }}
+                      placeholder="Contoh: Ani"
+                      maxLength={24}
+                      autoComplete="off"
+                      autoCapitalize="words"
+                      enterKeyHint="done"
+                      aria-invalid={displayedOnlineError !== null ? true : undefined}
+                      aria-describedby={displayedOnlineError !== null ? onlineErrorId : undefined}
+                    />
+                    <button
+                      type="submit"
+                      className="btn btn--gold btn--compact"
+                      disabled={isBusy}
+                    >
+                      {isBusy
+                        ? 'Menghubungkan…'
+                        : onlineAction === 'create'
+                          ? 'Buat Room'
+                          : 'Gabung'}
+                    </button>
+                  </div>
+
                   {displayedOnlineError !== null && (
                     <p id={onlineErrorId} className="form-error" role="alert">
                       {displayedOnlineError}
                     </p>
                   )}
-
-                  <button
-                    type="submit"
-                    className="btn btn--primary btn--block btn--large"
-                    disabled={isBusy}
-                  >
-                    {isBusy
-                      ? 'Menghubungkan…'
-                      : onlineAction === 'create'
-                        ? 'Buat Room'
-                        : 'Gabung Room'}
-                  </button>
                 </form>
               </>
             )}
